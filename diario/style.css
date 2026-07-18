@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f2f0eb;
+  color: #161616;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 40px 20px;
+}
+
+main {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 32px;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 24px;
+
+  border: 1px solid #d6d3cc;
+  border-radius: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+
+  background-color: #faf9f6;
+  color: #161616;
+
+  border: 1px solid #c9c6bf;
+  border-radius: 8px;
+
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #161616;
+}
+
+button {
+  padding: 11px 16px;
+
+  background-color: #161616;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #333333;
+}
+
+#listaTarefas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  list-style: none;
+}
+
+#listaTarefas li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+
+  background-color: #ffffff;
+  padding: 16px;
+
+  border: 1px solid #d6d3cc;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+#listaTarefas li input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+
+  accent-color: #161616;
+  cursor: pointer;
+}
+
+#listaTarefas li span {
+  display: block;
+}
+
+#listaTarefas li span:nth-of-type(1) {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#listaTarefas li span:nth-of-type(2) {
+  margin-top: 4px;
+  color: #5e5e5e;
+  font-size: 14px;
+}
+
+#listaTarefas li span:nth-of-type(3) {
+  margin-top: 6px;
+  color: #858585;
+  font-size: 13px;
+}
+
+#listaTarefas li button {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 550px) {
+  #listaTarefas li {
+    grid-template-columns: auto 1fr;
+  }
+
+  #listaTarefas li button {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+  }
+}
+
+/* Tarefa ainda não concluída */
+#listaTarefas li.pendente {
+  background-color: #ffffff;
+  border-left: 5px solid #161616;
+}
+
+/* Tarefa concluída */
+#listaTarefas li.concluida {
+  background-color: #e8e6e1;
+  border-left: 5px solid #777777;
+  opacity: 0.72;
+}
+
+/* Risca o título da tarefa concluída */
+#listaTarefas li.concluida span:nth-of-type(1) {
+  color: #777777;
+  text-decoration: line-through;
+}
+
+/* Deixa descrição e data mais apagadas */
+#listaTarefas li.concluida span:nth-of-type(2),
+#listaTarefas li.concluida span:nth-of-type(3) {
+  color: #999999;
+}
+
+/* Checkbox concluído */
+#listaTarefas li.concluida input[type="checkbox"] {
+  accent-color: #555555;
+}
+
+/* Efeito suave ao mudar o estado */
+#listaTarefas li {
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#listaTarefas li:hover {
+  transform: translateY(-2px);
+}
