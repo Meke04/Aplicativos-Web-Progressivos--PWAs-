@@ -6,6 +6,9 @@ const URLS_CACHE = [
   './manifest.json',
   './icons/icon-192x192.png',
   './icons/icon-512x512.png',
+  './app.js',
+  "./screenshots/screenshot1.png",
+  "./screenshots/screenshot2.png",
 ];
 
 self.addEventListener('install', (event) => {
